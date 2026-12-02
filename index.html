@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Menemukan Ide - Bahasa Indonesia Kelas 4 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --pastel-blue: #CBE4F9;
+      --pastel-blue-dark: #4A90E2;
+      --pastel-yellow: #FFF2B2;
+      --pastel-yellow-dark: #F5A623;
+      --pastel-green: #C9F2D7;
+      --pastel-green-dark: #2E9E5B;
+      --pastel-pink: #FFD6E0;
+      --pastel-pink-dark: #E0567B;
+      --pastel-purple: #E4D7FF;
+      --pastel-purple-dark: #7B52D3;
+      --text-main: #2D3748;
+      --text-muted: #5A677D;
+      --card-bg: #FFFFFF;
+      --shadow: 0 8px 20px rgba(45, 55, 72, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #FFFDF7 0%, #EEF7FF 50%, #FFF4F8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 3px solid var(--pastel-blue);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .student-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--pastel-blue-dark);
+      font-size: 1rem;
+    }
+
+    .btn-home {
+      background: var(--pastel-yellow);
+      border: 2px solid var(--pastel-yellow-dark);
+      color: #7A4B00;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .btn-home:active {
+      transform: scale(0.95);
+    }
+
+    /* SCREENS */
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* WELCOME SCREEN */
+    .welcome-card {
+      background: var(--card-bg);
+      border-radius: 30px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 4px solid var(--pastel-yellow);
+      margin-top: 20px;
+    }
+
+    .badge-grade {
+      display: inline-block;
+      background: var(--pastel-purple);
+      color: var(--pastel-purple-dark);
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .welcome-title {
+      font-size: 2.3rem;
+      color: var(--pastel-blue-dark);
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0px var(--pastel-yellow);
+    }
+
+    .welcome-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero-illustration {
+      max-width: 280px;
+      margin: 0 auto 22px;
+    }
+
+    .form-group {
+      max-width: 420px;
+      margin: 0 auto 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.1rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      border: 3px solid var(--pastel-blue);
+      border-radius: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-box:focus {
+      border-color: var(--pastel-blue-dark);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4CD964 0%, #2E9E5B 100%);
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      font-size: 1.25rem;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1F7A43;
+      transition: all 0.15s;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1F7A43;
+    }
+
+    /* MAIN MENU GRID */
+    .menu-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      border: 3px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .menu-card .icon-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .menu-card h3 {
+      font-size: 1.25rem;
+    }
+
+    .menu-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .m-blue { border-color: var(--pastel-blue); }
+    .m-blue .icon-circle { background: var(--pastel-blue); }
+
+    .m-yellow { border-color: var(--pastel-yellow-dark); }
+    .m-yellow .icon-circle { background: var(--pastel-yellow); }
+
+    .m-green { border-color: var(--pastel-green-dark); }
+    .m-green .icon-circle { background: var(--pastel-green); }
+
+    .m-pink { border-color: var(--pastel-pink-dark); }
+    .m-pink .icon-circle { background: var(--pastel-pink); }
+
+    .m-purple { border-color: var(--pastel-purple-dark); }
+    .m-purple .icon-circle { background: var(--pastel-purple); }
+
+    /* CONTENT CARDS */
+    .content-box {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 3px solid var(--pastel-blue);
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      color: var(--pastel-blue-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card {
+      background: #F8FBFF;
+      border-left: 6px solid var(--pastel-blue-dark);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .info-card.yellow {
+      background: #FFFDF0;
+      border-left-color: var(--pastel-yellow-dark);
+    }
+
+    .info-card.green {
+      background: #F3FCF6;
+      border-left-color: var(--pastel-green-dark);
+    }
+
+    .info-card h3 {
+      margin-bottom: 6px;
+      font-size: 1.2rem;
+    }
+
+    .styled-list {
+      padding-left: 22px;
+    }
+
+    .styled-list li {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* COMPARISON TABLE */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th {
+      background: var(--pastel-blue);
+      color: #1A365D;
+      padding: 12px;
+      text-align: left;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 2px solid #EDF2F7;
+      font-weight: 600;
+    }
+
+    .btn-gdocs {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--pastel-blue-dark);
+      color: white;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      margin-top: 12px;
+      box-shadow: 0 5px 0 #2B6CB0;
+      transition: transform 0.15s;
+    }
+
+    .btn-gdocs:active {
+      transform: translateY(3px);
+    }
+
+    /* INTERACTIVE EXAMPLES */
+    .topic-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 30px;
+      border: 2px solid var(--pastel-purple-dark);
+      background: white;
+      color: var(--pastel-purple-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--pastel-purple-dark);
+      color: white;
+    }
+
+    .paragraph-interactive {
+      background: #FFFDF7;
+      border: 3px dashed var(--pastel-yellow-dark);
+      padding: 20px;
+      border-radius: 18px;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    .sentence-chip {
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: all 0.2s;
+      border-bottom: 2px dotted #A0AEC0;
+    }
+
+    .sentence-chip:hover {
+      background: var(--pastel-yellow);
+    }
+
+    .sentence-chip.revealed-pokok {
+      background: var(--pastel-green);
+      border-bottom: 3px solid var(--pastel-green-dark);
+      font-weight: 800;
+    }
+
+    .sentence-chip.revealed-pendukung {
+      background: var(--pastel-blue);
+      border-bottom: 3px solid var(--pastel-blue-dark);
+    }
+
+    .explain-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--pastel-yellow);
+      font-weight: 700;
+      min-height: 70px;
+    }
+
+    /* EDUCATIONAL GAME */
+    .game-area {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .sentence-pool {
+      background: #F7FAFC;
+      padding: 16px;
+      border-radius: 18px;
+      border: 2px solid #CBD5E0;
+    }
+
+    .drag-item {
+      background: white;
+      border: 3px solid var(--pastel-purple-dark);
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      cursor: grab;
+      transition: all 0.2s;
+      user-select: none;
+    }
+
+    .drag-item.selected {
+      background: var(--pastel-yellow);
+      border-color: var(--pastel-yellow-dark);
+      transform: scale(1.02);
+    }
+
+    .drop-zones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .drop-zone {
+      min-height: 160px;
+      border-radius: 20px;
+      padding: 16px;
+      border: 3px dashed;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .zone-pokok {
+      background: #F0FFF4;
+      border-color: var(--pastel-green-dark);
+    }
+
+    .zone-pendukung {
+      background: #EBF8FF;
+      border-color: var(--pastel-blue-dark);
+    }
+
+    .zone-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .zone-pokok .zone-badge { background: var(--pastel-green-dark); }
+    .zone-pendukung .zone-badge { background: var(--pastel-blue-dark); }
+
+    .placed-card {
+      background: white;
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .feedback-toast {
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .feedback-toast.ok {
+      display: block;
+      background: var(--pastel-green);
+      color: #1C4532;
+      border: 2px solid var(--pastel-green-dark);
+    }
+
+    .feedback-toast.err {
+      display: block;
+      background: var(--pastel-pink);
+      color: #702459;
+      border: 2px solid var(--pastel-pink-dark);
+    }
+
+    /* QUIZ SECTION */
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--pastel-purple);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      color: var(--pastel-purple-dark);
+      margin-bottom: 16px;
+    }
+
+    .quiz-passage {
+      background: #FFFDF5;
+      border: 2px solid var(--pastel-yellow-dark);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 3px solid #E2E8F0;
+      background: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--pastel-blue-dark);
+      background: #F7FAFC;
+    }
+
+    .option-btn.correct {
+      background: var(--pastel-green);
+      border-color: var(--pastel-green-dark);
+      color: #1C4532;
+    }
+
+    .option-btn.wrong {
+      background: var(--pastel-pink);
+      border-color: var(--pastel-pink-dark);
+      color: #702459;
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pastel-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      flex-shrink: 0;
+    }
+
+    /* RESULT CARD */
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--pastel-yellow);
+      border: 6px solid var(--pastel-yellow-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+    }
+
+    .score-number {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      color: #B7791F;
+      line-height: 1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      padding: 14px;
+      border-radius: 16px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: var(--pastel-blue);
+      color: #1A365D;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 30px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .welcome-title { font-size: 1.8rem; }
+      .content-box { padding: 18px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- TOP BAR (Tampil setelah masuk menu utama) -->
+    <header class="topbar" id="topbar" style="display:none;">
+      <div class="student-badge">
+        <span>🎒</span>
+        <span id="display-student-info">Peserta Didik</span>
+      </div>
+      <button class="btn-home" onclick="showScreen('menu-screen')">🏠 Menu Utama</button>
+    </header>
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="welcome-screen" class="screen active">
+      <div class="welcome-card">
+        <span class="badge-grade">Bahasa Indonesia • Kelas 4 SD</span>
+        <h1 class="welcome-title">Petualangan Menemukan Ide</h1>
+        <p class="welcome-sub">Belajar Ide Pokok & Ide Pendukung dengan Seru!</p>
+
+        <!-- Ilustrasi SVG Anak-Anak Belajar -->
+        <div class="hero-illustration">
+          <svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="280" height="160" rx="28" fill="#EBF8FF"/>
+            <circle cx="75" cy="55" r="22" fill="#FFF2B2"/>
+            <!-- Buku Terbuka -->
+            <path d="M90 145 Q160 125 160 155 Q160 125 230 145 L230 175 Q160 155 160 180 Q160 155 90 175 Z" fill="#FFFFFF" stroke="#4A90E2" stroke-width="4"/>
+            <!-- Anak 1 -->
+            <circle cx="115" cy="95" r="24" fill="#FBD38D"/>
+            <path d="M91 92 Q115 62 139 92" fill="#2D3748"/>
+            <circle cx="107" cy="95" r="3" fill="#2D3748"/>
+            <circle cx="123" cy="95" r="3" fill="#2D3748"/>
+            <path d="M109 105 Q115 112 121 105" stroke="#2D3748" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M88 142 C88 122, 142 122, 142 142" fill="#4CD964"/>
+            <!-- Anak 2 -->
+            <circle cx="205" cy="95" r="24" fill="#F6AD55"/>
+            <circle cx="185" cy="80" r="10" fill="#2D3748"/>
+            <circle cx="225" cy="80" r="10" fill="#2D3748"/>
+            <path d="M181 90 Q205 62 229 90" fill="#2D3748"/>
+            <circle cx="197" cy="95" r="3" fill="#2D3748"/>
+            <circle cx="213" cy="95" r="3" fill="#2D3748"/>
+            <path d="M199 105 Q205 112 211 105" stroke="#2D3748" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M178 142 C178 122, 232 122, 232 142" fill="#FF6B8B"/>
+            <!-- Lampu Ide -->
+            <circle cx="160" cy="48" r="16" fill="#F5A623"/>
+            <rect x="154" y="63" width="12" height="7" rx="3" fill="#718096"/>
+            <line x1="160" y1="22" x2="160" y2="28" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+            <line x1="135" y1="35" x2="140" y2="39" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+            <line x1="185" y1="35" x2="180" y2="39" stroke="#F5A623" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="form-group">
+          <label for="student-name">Nama Lengkapmu:</label>
+          <input type="text" id="student-name" class="input-box" placeholder="Contoh: Budi Santoso" />
+        </div>
+
+        <div class="form-group">
+          <label for="student-class">Kelas:</label>
+          <input type="text" id="student-class" class="input-box" value="4 SD" placeholder="Contoh: 4A" />
+        </div>
+
+        <button class="btn-primary" onclick="startLearning()">
+          🚀 MULAI BELAJAR
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MENU UTAMA -->
+    <section id="menu-screen" class="screen">
+      <div class="menu-header">
+        <h2 style="font-size: 1.9rem; color: var(--pastel-blue-dark);">Pilih Peta Petualanganmu!</h2>
+        <p style="font-weight: 700; color: var(--text-muted);">Klik salah satu menu di bawah ini untuk mulai berpetualang</p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card m-blue" onclick="showScreen('guide-screen')">
+          <div class="icon-circle">🧭</div>
+          <h3>Petunjuk Penggunaan</h3>
+          <p>Cara menggunakan aplikasi belajar ini</p>
+        </div>
+
+        <div class="menu-card m-yellow" onclick="showScreen('goals-screen')">
+          <div class="icon-circle">🎯</div>
+          <h3>Tujuan Pembelajaran</h3>
+          <p>Apa saja yang akan kita kuasai hari ini?</p>
+        </div>
+
+        <div class="menu-card m-green" onclick="showScreen('material-screen')">
+          <div class="icon-circle">📖</div>
+          <h3>Materi Pembelajaran</h3>
+          <p>Pahami pengertian, ciri, dan cara mencari ide</p>
+        </div>
+
+        <div class="menu-card m-purple" onclick="showScreen('examples-screen')">
+          <div class="icon-circle">🔍</div>
+          <h3>Contoh Paragraf</h3>
+          <p>Sentuh kalimat untuk melihat jenis idenya</p>
+        </div>
+
+        <div class="menu-card m-pink" onclick="showScreen('game-screen')">
+          <div class="icon-circle">🎮</div>
+          <h3>Permainan Edukatif</h3>
+          <p>Kelompokkan kalimat ke keranjang yang tepat</p>
+        </div>
+
+        <div class="menu-card m-yellow" onclick="startQuiz()">
+          <div class="icon-circle">📝</div>
+          <h3>Kuis Interaktif</h3>
+          <p>Uji kemampuanmu dengan 10 soal seru!</p>
+        </div>
+
+        <div class="menu-card m-green" onclick="showScreen('result-screen')">
+          <div class="icon-circle">🏆</div>
+          <h3>Hasil Belajar</h3>
+          <p>Lihat nilai akhir dan pesan semangatmu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETUNJUK PENGGUNAAN -->
+    <section id="guide-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">🧭 Petunjuk Penggunaan</h2>
+        <div class="info-card">
+          <ol class="styled-list">
+            <li>Baca <strong>Tujuan Pembelajaran</strong> terlebih dahulu agar kamu tahu target belajarmu.</li>
+            <li>Pelajari penjelasan di menu <strong>Materi Pembelajaran</strong> dengan teliti.</li>
+            <li>Latih matamu di menu <strong>Contoh Paragraf</strong> dengan menyentuh setiap kalimat.</li>
+            <li>Bermain sambil belajar di menu <strong>Permainan Edukatif</strong>.</li>
+            <li>Kerjakan 10 soal di menu <strong>Kuis Interaktif</strong> untuk mengukur pemahamanmu.</li>
+            <li>Lihat nilaimu di halaman <strong>Hasil Belajar</strong>. Nilai akan otomatis dikirim ke Bapak/Ibu Guru!</li>
+          </ol>
+        </div>
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali ke Menu</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="showScreen('goals-screen')">Lanjut ke Tujuan ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TUJUAN PEMBELAJARAN -->
+    <section id="goals-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">🎯 Tujuan Pembelajaran</h2>
+        <div class="info-card yellow">
+          <h3>Capaian Pembelajaran:</h3>
+          <p style="font-weight:600;">Peserta didik memahami ide pokok dan ide pendukung dalam sebuah paragraf serta mampu mengidentifikasi keduanya melalui kegiatan membaca dan latihan interaktif.</p>
+        </div>
+        <div class="info-card green">
+          <h3>Setelah belajar hari ini, kamu diharapkan mampu:</h3>
+          <ol class="styled-list">
+            <li>Menjelaskan pengertian ide pokok dengan bahasamu sendiri.</li>
+            <li>Menjelaskan pengertian ide pendukung dengan tepat.</li>
+            <li>Membedakan antara ide pokok dan ide pendukung.</li>
+            <li>Menemukan ide pokok dalam sebuah paragraf.</li>
+            <li>Mengidentifikasi ide pendukung dalam sebuah paragraf.</li>
+          </ol>
+        </div>
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali ke Menu</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="showScreen('material-screen')">Mulai Baca Materi ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MATERI PEMBELAJARAN -->
+    <section id="material-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">📖 Materi Pembelajaran</h2>
+
+        <div class="info-card green">
+          <h3>1. Apa itu Ide Pokok?</h3>
+          <p style="font-weight:600;"><strong>Ide pokok</strong> adalah inti atau gagasan utama yang dibahas dalam sebuah paragraf. Ibarat sebuah payung, ide pokok adalah payung besar yang menaungi seluruh isi paragraf.</p>
+        </div>
+
+        <div class="info-card">
+          <h3>2. Apa itu Ide Pendukung?</h3>
+          <p style="font-weight:600;"><strong>Ide pendukung</strong> (gagasan penjelas) adalah kalimat-kalimat tambahan yang menjelaskan, merinci, atau memberi contoh tentang ide pokok agar lebih jelas.</p>
+        </div>
+
+        <div class="info-card yellow">
+          <h3>3. Ciri-Ciri Ide Pokok & Ide Pendukung</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ciri-Ciri Ide Pokok</th>
+                  <th>Ciri-Ciri Ide Pendukung</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Berisi inti pembicaraan paragraf.</td>
+                  <td>Berisi penjelasan, contoh, atau rincian.</td>
+                </tr>
+                <tr>
+                  <td>Bersifat umum dan dapat berdiri sendiri.</td>
+                  <td>Bersifat khusus dan bergantung pada kalimat utama.</td>
+                </tr>
+                <tr>
+                  <td>Hanya ada 1 ide pokok dalam satu paragraf.</td>
+                  <td>Bisa terdiri dari beberapa kalimat dalam satu paragraf.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>4. Cara Mudah Menemukan Ide Pokok & Ide Pendukung</h3>
+          <ol class="styled-list">
+            <li>Baca seluruh paragraf dari awal sampai akhir dengan cermat.</li>
+            <li>Perhatikan kalimat pertama dan kalimat terakhir paragraf (ide pokok paling sering berada di awal paragraf).</li>
+            <li>Tanyakan pada dirimu: <em>"Paragraf ini sedang membicarakan tentang apa?"</em> Jawaban singkatnya adalah <strong>Ide Pokok</strong>.</li>
+            <li>Kalimat-kalimat lain yang menjelaskan kalimat utama tersebut adalah <strong>Ide Pendukung</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="info-card green">
+          <h3>5. Contoh Paragraf dan Pembahasannya</h3>
+          <p style="background:white; padding:14px; border-radius:12px; margin:10px 0; font-weight:700;">
+            "<u>Kucing peliharaan Rina sangat lincah.</u> Setiap pagi ia melompat-lompat mengejar bola benang di ruang tamu. Ia juga senang berlari mengelilingi halaman rumah."
+          </p>
+          <p style="font-weight:700; color:#1C4532;">✅ Ide Pokok: Kucing peliharaan Rina sangat lincah (terdapat pada kalimat pertama).</p>
+          <p style="font-weight:700; color:#1A365D;">💡 Ide Pendukung: Kalimat ke-2 dan ke-3 karena menjelaskan bukti kelincahan kucing Rina.</p>
+        </div>
+
+        <!-- 9. INTEGRASI GOOGLE DOKUMEN -->
+        <div style="background:#EDF2F7; padding:18px; border-radius:16px; text-align:center; margin-top:16px;">
+          <p style="font-weight:800; margin-bottom:6px;">Ingin membaca rangkuman materi yang bisa diunduh atau dicetak?</p>
+          <a id="gdocs-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-gdocs" onclick="checkGDocsLink(event)">
+            📄 BACA MATERI LENGKAP
+          </a>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali ke Menu</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="showScreen('examples-screen')">Coba Contoh Interaktif ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTOH INTERAKTIF -->
+    <section id="examples-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">🔍 Contoh Paragraf Interaktif</h2>
+        <p style="font-weight:700; color:var(--text-muted); margin-bottom:14px;">Pilih tema cerita di bawah, lalu <strong>sentuh/klik kalimatnya</strong> untuk melihat apakah itu Ide Pokok atau Ide Pendukung!</p>
+
+        <div class="topic-tabs" id="example-tabs"></div>
+
+        <div class="paragraph-interactive" id="interactive-paragraph-box"></div>
+
+        <div class="explain-box" id="sentence-explanation">
+          👆 Sentuh salah satu kalimat di atas untuk membuka rahasianya!
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali ke Menu</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="showScreen('game-screen')">Main Permainan Seru ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PERMAINAN EDUKATIF -->
+    <section id="game-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">🎮 Permainan: Kelompokkan Kalimat!</h2>
+        <p style="font-weight:700; color:var(--text-muted); margin-bottom:12px;">
+          <strong>Cara bermain:</strong> Seret kalimat ke kotak tujuan, atau <strong>klik kalimatnya</strong> lalu <strong>klik kotak tujuan</strong> (Ide Pokok / Ide Pendukung).
+        </p>
+
+        <div class="info-card yellow" style="margin-bottom:14px;">
+          <strong>Tema Paragraf: Manfaat Sarapan Pagi</strong>
+        </div>
+
+        <div class="game-area">
+          <div class="sentence-pool" id="game-pool">
+            <p style="font-weight:800; margin-bottom:10px;">Daftar Kalimat (Pilih satu):</p>
+            <div id="pool-items"></div>
+          </div>
+
+          <div class="drop-zones">
+            <div class="drop-zone zone-pokok" id="zone-pokok"
+                 ondragover="allowDrop(event)" ondrop="dropItem(event, 'pokok')"
+                 onclick="placeSelectedItem('pokok')">
+              <span class="zone-badge">🌟 IDE POKOK (1 Kalimat)</span>
+              <p style="font-size:0.88rem; color:#276749; font-weight:700;">Letakkan kalimat utama di sini</p>
+              <div id="placed-pokok"></div>
+            </div>
+
+            <div class="drop-zone zone-pendukung" id="zone-pendukung"
+                 ondragover="allowDrop(event)" ondrop="dropItem(event, 'pendukung')"
+                 onclick="placeSelectedItem('pendukung')">
+              <span class="zone-badge">🧩 IDE PENDUKUNG (3 Kalimat)</span>
+              <p style="font-size:0.88rem; color:#2C5282; font-weight:700;">Letakkan kalimat penjelas di sini</p>
+              <div id="placed-pendukung"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="game-feedback" class="feedback-toast"></div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="resetGame()">🔄 Ulangi Permainan</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="startQuiz()">Lanjut ke Kuis ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KUIS INTERAKTIF -->
+    <section id="quiz-screen" class="screen">
+      <div class="content-box">
+        <h2 class="section-title">📝 Kuis Interaktif (10 Soal)</h2>
+
+        <div class="quiz-progress">
+          <span id="quiz-counter">Soal 1 dari 10</span>
+          <span id="quiz-live-score">Skor Sementara: 0</span>
+        </div>
+
+        <div id="quiz-passage-box" class="quiz-passage"></div>
+        <div id="quiz-question-text" class="quiz-question"></div>
+        <div id="quiz-options" class="options-list"></div>
+
+        <div id="quiz-feedback" class="feedback-toast"></div>
+
+        <div class="nav-footer" style="justify-content:flex-end;">
+          <button id="btn-next-question" class="btn-primary" style="display:none; font-size:1rem; padding:12px 26px;" onclick="nextQuestion()">
+            Soal Berikutnya ➡
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HALAMAN HASIL BELAJAR -->
+    <section id="result-screen" class="screen">
+      <div class="content-box" style="text-align:center;">
+        <h2 class="section-title" style="justify-content:center;">🏆 Hasil Belajarmu</h2>
+        <p id="result-student-name" style="font-size:1.25rem; font-weight:800; color:var(--pastel-purple-dark);"></p>
+
+        <div class="score-circle">
+          <span style="font-size:0.85rem; font-weight:800; color:#7A4B00;">NILAI AKHIR</span>
+          <span class="score-number" id="res-score">0</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box" style="background:var(--pastel-blue);">
+            <div>Total Soal</div>
+            <div style="font-size:1.5rem;" id="res-total">10</div>
+          </div>
+          <div class="stat-box" style="background:var(--pastel-green);">
+            <div>Jawaban Benar</div>
+            <div style="font-size:1.5rem; color:#22543D;" id="res-correct">0</div>
+          </div>
+          <div class="stat-box" style="background:var(--pastel-pink);">
+            <div>Jawaban Salah</div>
+            <div style="font-size:1.5rem; color:#702459;" id="res-wrong">0</div>
+          </div>
+        </div>
+
+        <div id="motivation-box" class="info-card yellow" style="text-align:center; font-size:1.1rem; font-weight:800;">
+          Ayo kerjakan kuis terlebih dahulu untuk melihat nilaimu!
+        </div>
+
+        <p id="sync-status" style="font-size:0.9rem; font-weight:700; color:var(--text-muted); margin-top:10px;"></p>
+
+        <div class="nav-footer" style="justify-content:center;">
+          <button class="btn-secondary" onclick="startQuiz()">🔄 Ulangi Kuis</button>
+          <button class="btn-primary" style="font-size:1rem; padding:12px 24px;" onclick="showScreen('menu-screen')">🏠 Kembali ke Menu Utama</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI GURU (GANTI TAUTAN ASLI DI BAGIAN INI)
+       ===================================================================== */
+    const CONFIG = {
+      // Tempel URL Web App Google Apps Script di dalam tanda kutip di bawah:
+      APPS_SCRIPT_URL: "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI",
+      // Tempel URL Google Dokumen berisi materi lengkap di dalam tanda kutip di bawah:
+      GOOGLE_DOCS_URL: "PASTE_URL_GOOGLE_DOKUMEN_MATERI_DI_SINI"
+    };
+
+    // Pasang link Google Dokumen ke tombol
+    document.getElementById("gdocs-link").href = CONFIG.GOOGLE_DOCS_URL;
+
+    function checkGDocsLink(e) {
+      if (!CONFIG.GOOGLE_DOCS_URL || CONFIG.GOOGLE_DOCS_URL.includes("PASTE_URL")) {
+        e.preventDefault();
+        alert("Tautan Google Dokumen belum diatur oleh Bapak/Ibu Guru. Silakan isi GOOGLE_DOCS_URL di dalam kode index.html.");
+      }
+    }
+
+    /* =====================================================================
+       DATA PESERTA DIDIK & NAVIGASI
+       ===================================================================== */
+    let studentData = {
+      name: "",
+      className: "4 SD",
+      score: 0,
+      correct: 0,
+      wrong: 0,
+      completed: false
+    };
+
+    function startLearning() {
+      const nameInput = document.getElementById("student-name").value.trim();
+      const classInput = document.getElementById("student-class").value.trim() || "4 SD";
+
+      if (!nameInput) {
+        alert("Halo! Tuliskan nama lengkapmu dulu sebelum mulai belajar ya 😊");
+        document.getElementById("student-name").focus();
+        return;
+      }
+
+      studentData.name = nameInput;
+      studentData.className = classInput;
+
+      document.getElementById("display-student-info").textContent = `${studentData.name} (${studentData.className})`;
+      document.getElementById("topbar").style.display = "flex";
+      showScreen("menu-screen");
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =====================================================================
+       DATA CONTOH PARAGRAF INTERAKTIF (5 TEMA SEHARI-HARI)
+       ===================================================================== */
+    const exampleData = [
+      {
+        topic: "🏫 Lingkungan Sekolah",
+        sentences: [
+          { text: "Halaman SD Nusantara tampak sangat bersih dan asri.", type: "pokok", reason: "🌟 IDE POKOK: Kalimat ini menjadi inti pembicaraan yang menggambarkan keadaan halaman sekolah secara umum." },
+          { text: "Tidak ada sampah plastik yang berserakan di sekitar taman.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan bukti bahwa halaman sekolah benar-benar bersih." },
+          { text: "Berbagai tanaman hias tertata rapi di dalam pot berwarna-warni.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Merinci alasan mengapa halaman sekolah terlihat asri." },
+          { text: "Setiap pagi siswa bergantian menyiram tanaman tersebut.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan kegiatan yang menjaga keasrian halaman sekolah." }
+        ]
+      },
+      {
+        topic: "👨‍👩‍👧‍👦 Keluarga",
+        sentences: [
+          { text: "Keluarga Edo selalu bekerja sama membersihkan rumah setiap hari Minggu.", type: "pokok", reason: "🌟 IDE POKOK: Membahas inti kegiatan kerja sama keluarga Edo di hari Minggu." },
+          { text: "Ayah bertugas memotong rumput di halaman depan.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan pembagian tugas Ayah dalam kerja sama tersebut." },
+          { text: "Ibu membersihkan kaca jendela dan merapikan ruang tamu.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan tugas Ibu saat membersihkan rumah." },
+          { text: "Edo dan adiknya membantu menyapu lantai hingga bersih.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Merinci tugas Edo dan adiknya." }
+        ]
+      },
+      {
+        topic: "🐇 Hewan Peliharaan",
+        sentences: [
+          { text: "Kelinci milik Siti memiliki bulu yang sangat indah dan lembut.", type: "pokok", reason: "🌟 IDE POKOK: Kalimat utama yang menjelaskan keindahan bulu kelinci Siti." },
+          { text: "Warnanya putih bersih seperti kapas.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menggambarkan warna bulu kelinci secara khusus." },
+          { text: "Saat dielus, bulunya terasa sangat halus di telapak tangan.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan kelembutan bulu kelinci saat disentuh." },
+          { text: "Siti rajin menyisir bulu kelincinya agar tetap rapi.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan cara Siti merawat bulu kelincinya." }
+        ]
+      },
+      {
+        topic: "🌱 Tumbuhan",
+        sentences: [
+          { text: "Pohon kelapa memiliki banyak manfaat bagi kehidupan manusia.", type: "pokok", reason: "🌟 IDE POKOK: Menyatakan inti paragraf tentang banyaknya manfaat pohon kelapa." },
+          { text: "Air kelapanya segar diminum saat cuaca panas.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Contoh manfaat pertama dari bagian buah kelapa." },
+          { text: "Daging buahnya dapat diolah menjadi santan untuk memasak.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Contoh manfaat kedua dari daging buah kelapa." },
+          { text: "Lidi dari daunnya juga berguna untuk membuat sapu.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Contoh manfaat ketiga dari bagian daun kelapa." }
+        ]
+      },
+      {
+        topic: "⏰ Kegiatan Sehari-hari",
+        sentences: [
+          { text: "Dina adalah anak yang sangat disiplin mengatur waktu.", type: "pokok", reason: "🌟 IDE POKOK: Inti paragraf yang menceritakan sifat disiplin Dina." },
+          { text: "Ia selalu bangun pukul lima pagi untuk merapikan tempat tidur.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan kebiasaan disiplin Dina di pagi hari." },
+          { text: "Sepulang sekolah, Dina langsung mengerjakan pekerjaan rumah.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan kedisiplinan Dina saat pulang sekolah." },
+          { text: "Ia tidak pernah tidur larut malam agar tidak terlambat bangun.", type: "pendukung", reason: "🧩 IDE PENDUKUNG: Menjelaskan aturan tidur Dina yang teratur." }
+        ]
+      }
+    ];
+
+    function initExamples() {
+      const tabsContainer = document.getElementById("example-tabs");
+      tabsContainer.innerHTML = "";
+      exampleData.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+        btn.textContent = item.topic;
+        btn.onclick = () => selectExampleTab(idx);
+        tabsContainer.appendChild(btn);
+      });
+      renderExampleParagraph(0);
+    }
+
+    function selectExampleTab(index) {
+      document.querySelectorAll(".tab-btn").forEach((b, i) => {
+        b.classList.toggle("active", i === index);
+      });
+      renderExampleParagraph(index);
+      document.getElementById("sentence-explanation").innerHTML = "👆 Sentuh salah satu kalimat di atas untuk membuka rahasianya!";
+    }
+
+    function renderExampleParagraph(index) {
+      const box = document.getElementById("interactive-paragraph-box");
+      box.innerHTML = "";
+      exampleData[index].sentences.forEach((s) => {
+        const span = document.createElement("span");
+        span.className = "sentence-chip";
+        span.textContent = s.text + " ";
+        span.onclick = () => {
+          span.classList.add(s.type === "pokok" ? "revealed-pokok" : "revealed-pendukung");
+          document.getElementById("sentence-explanation").innerHTML = s.reason;
+        };
+        box.appendChild(span);
+      });
+    }
+
+    /* =====================================================================
+       PERMAINAN EDUKATIF (DRAG & DROP + TAP-TO-MATCH)
+       ===================================================================== */
+    const gameSentences = [
+      { id: "g1", text: "Sarapan pagi sangat penting bagi kesehatan dan semangat belajar siswa.", category: "pokok" },
+      { id: "g2", text: "Sarapan memberikan energi agar tubuh tidak lemas saat beraktivitas.", category: "pendukung" },
+      { id: "g3", text: "Perut yang terisi membuat kita lebih mudah berkonsentrasi di kelas.", category: "pendukung" },
+      { id: "g4", text: "Kebiasaan sarapan juga mencegah sakit perut di pagi hari.", category: "pendukung" }
+    ];
+
+    let selectedGameCardId = null;
+
+    function resetGame() {
+      selectedGameCardId = null;
+      document.getElementById("placed-pokok").innerHTML = "";
+      document.getElementById("placed-pendukung").innerHTML = "";
+      const fb = document.getElementById("game-feedback");
+      fb.className = "feedback-toast";
+      fb.textContent = "";
+
+      const pool = document.getElementById("pool-items");
+      pool.innerHTML = "";
+
+      // Acak urutan kalimat
+      const shuffled = [...gameSentences].sort(() => Math.random() - 0.5);
+      shuffled.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "drag-item";
+        div.id = item.id;
+        div.textContent = item.text;
+        div.draggable = true;
+        div.ondragstart = (e) => {
+          e.dataTransfer.setData("text/plain", item.id);
+          selectedGameCardId = item.id;
+        };
+        div.onclick = () => {
+          document.querySelectorAll(".drag-item").forEach(el => el.classList.remove("selected"));
+          div.classList.add("selected");
+          selectedGameCardId = item.id;
+        };
+        pool.appendChild(div);
+      });
+    }
+
+    function allowDrop(e) {
+      e.preventDefault();
+    }
+
+    function dropItem(e, targetCategory) {
+      e.preventDefault();
+      const id = e.dataTransfer.getData("text/plain") || selectedGameCardId;
+      if (id) validateGameMove(id, targetCategory);
+    }
+
+    function placeSelectedItem(targetCategory) {
+      if (!selectedGameCardId) {
+        showGameFeedback(false, "Klik salah satu kalimat di atas terlebih dahulu ya!");
+        return;
+      }
+      validateGameMove(selectedGameCardId, targetCategory);
+    }
+
+    function validateGameMove(itemId, targetCategory) {
+      const itemObj = gameSentences.find(g => g.id === itemId);
+      const cardEl = document.getElementById(itemId);
+      if (!itemObj || !cardEl) return;
+
+      if (itemObj.category === targetCategory) {
+        cardEl.remove();
+        selectedGameCardId = null;
+
+        const placed = document.createElement("div");
+        placed.className = "placed-card";
+        placed.textContent = "✅ " + itemObj.text;
+        document.getElementById("placed-" + targetCategory).appendChild(placed);
+
+        const remaining = document.getElementById("pool-items").children.length;
+        if (remaining === 0) {
+          showGameFeedback(true, "🎉 Hebat sekali! Semua kalimat berhasil kamu kelompokkan dengan benar!");
+        } else {
+          showGameFeedback(true, "👏 Tepat sekali! Ayo lanjutkan kalimat berikutnya!");
+        }
+      } else {
+        showGameFeedback(false, "🤔 Belum tepat, coba lagi! Perhatikan apakah kalimat itu inti paragraf atau hanya penjelasan.");
+      }
+    }
+
+    function showGameFeedback(isCorrect, message) {
+      const fb = document.getElementById("game-feedback");
+      fb.className = "feedback-toast " + (isCorrect ? "ok" : "err");
+      fb.textContent = message;
+    }
+
+    /* =====================================================================
+       KUIS INTERAKTIF (10 SOAL PILIHAN GANDA)
+       ===================================================================== */
+    const quizQuestions = [
+      {
+        passage: "Tidak ada bacaan khusus untuk soal ini.",
+        question: "Apa yang dimaksud dengan ide pokok dalam sebuah paragraf?",
+        options: [
+          "Kalimat paling panjang dalam bacaan",
+          "Inti atau gagasan utama yang dibahas dalam paragraf",
+          "Contoh-contoh yang menjelaskan cerita",
+          "Tanda baca di akhir paragraf"
+        ],
+        answer: 1,
+        explanation: "Ide pokok adalah gagasan utama atau inti pembicaraan yang menjadi dasar pengembangan sebuah paragraf."
+      },
+      {
+        passage: "Tidak ada bacaan khusus untuk soal ini.",
+        question: "Fungsi utama dari ide pendukung dalam sebuah paragraf adalah ....",
+        options: [
+          "Mengganti judul bacaan",
+          "Menjelaskan dan merinci ide pokok",
+          "Menutup seluruh cerita",
+          "Membuat paragraf menjadi pendek"
+        ],
+        answer: 1,
+        explanation: "Ide pendukung bertugas menjelaskan, memberi contoh, atau merinci ide pokok agar mudah dipahami pembaca."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Olahraga bersepeda memiliki banyak manfaat bagi tubuh. Bersepeda dapat melatih kekuatan otot kaki. Selain itu, bersepeda juga membantu menjaga kesehatan jantung.\"",
+        question: "Ide pokok pada paragraf di atas adalah ....",
+        options: [
+          "Bersepeda melatih kekuatan otot kaki",
+          "Olahraga bersepeda memiliki banyak manfaat bagi tubuh",
+          "Bersepeda menjaga kesehatan jantung",
+          "Sepeda harus dirawat setiap hari"
+        ],
+        answer: 1,
+        explanation: "Kalimat pertama menyatakan inti paragraf secara umum, sedangkan kalimat kedua dan ketiga menjelaskan contoh manfaatnya."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Wortel merupakan sayuran yang kaya akan vitamin A. Vitamin A sangat baik untuk menjaga kesehatan mata. Oleh karena itu, anak-anak dianjurkan rajin makan wortel.\"",
+        question: "Manakah yang termasuk ide pendukung pada paragraf di atas?",
+        options: [
+          "Wortel merupakan sayuran yang kaya akan vitamin A",
+          "Vitamin A sangat baik untuk menjaga kesehatan mata",
+          "Wortel berwarna oranye cerah",
+          "Petani menanam wortel di kebun"
+        ],
+        answer: 1,
+        explanation: "Kalimat kedua menjelaskan manfaat dari vitamin A yang disebutkan pada ide pokok di kalimat pertama."
+      },
+      {
+        passage: "Tidak ada bacaan khusus untuk soal ini.",
+        question: "Dalam satu paragraf yang baik, terdapat berapa ide pokok?",
+        options: [
+          "Satu ide pokok saja",
+          "Lima ide pokok",
+          "Sepuluh ide pokok",
+          "Tidak ada ide pokok"
+        ],
+        answer: 0,
+        explanation: "Setiap paragraf hanya memiliki satu ide pokok agar pembahasan tetap fokus dan tidak membingungkan."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Perpustakaan sekolahku sangat nyaman dikunjungi. Ruangannya bersih dan dilengkapi pendingin udara. Rak-rak bukunya juga tersusun rapi sesuai jenis buku.\"",
+        question: "Ide pokok paragraf tersebut terletak pada ....",
+        options: [
+          "Awal paragraf",
+          "Tengah paragraf",
+          "Akhir paragraf",
+          "Judul paragraf"
+        ],
+        answer: 0,
+        explanation: "Ide pokok berada di awal paragraf: 'Perpustakaan sekolahku sangat nyaman dikunjungi'."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Beni gemar membaca buku cerita. Setiap istirahat sekolah, ia selalu pergi ke perpustakaan. Di rumah pun ia menyisihkan waktu untuk membaca sebelum tidur.\"",
+        question: "Ide pokok paragraf di atas adalah ....",
+        options: [
+          "Beni pergi ke perpustakaan saat istirahat",
+          "Beni membaca buku sebelum tidur",
+          "Beni gemar membaca buku cerita",
+          "Perpustakaan memiliki banyak buku"
+        ],
+        answer: 2,
+        explanation: "Kalimat pertama merupakan gagasan utama yang didukung oleh kebiasaan membaca Beni di sekolah dan di rumah."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Sampah plastik dapat mencemari lingkungan. Plastik sangat sulit terurai oleh tanah. Jika dibuang ke sungai, sampah plastik dapat menyumbat aliran air dan menyebabkan banjir.\"",
+        question: "Kalimat yang menjelaskan akibat membuang sampah plastik ke sungai termasuk ....",
+        options: [
+          "Ide pokok",
+          "Ide pendukung",
+          "Judul bacaan",
+          "Tokoh cerita"
+        ],
+        answer: 1,
+        explanation: "Kalimat tersebut merinci salah satu bentuk pencemaran lingkungan akibat sampah plastik, sehingga termasuk ide pendukung."
+      },
+      {
+        passage: "Tidak ada bacaan khusus untuk soal ini.",
+        question: "Perbedaan yang tepat antara ide pokok dan ide pendukung adalah ....",
+        options: [
+          "Ide pokok bersifat khusus, ide pendukung bersifat umum",
+          "Ide pokok bersifat umum, ide pendukung bersifat khusus dan menjelaskan",
+          "Ide pokok selalu di akhir, ide pendukung selalu di awal",
+          "Ide pokok berjumlah banyak, ide pendukung hanya satu"
+        ],
+        answer: 1,
+        explanation: "Ide pokok mencakup gambaran umum paragraf, sedangkan ide pendukung berisi rincian khusus yang menjelaskan ide pokok."
+      },
+      {
+        passage: "Bacalah paragraf berikut!\n\"Menjaga kebersihan gigi sangat penting dilakukan setiap hari. Kita harus menggosok gigi setelah sarapan dan sebelum tidur. Jangan lupa mengurangi makanan yang terlalu manis agar gigi tidak berlubang.\"",
+        question: "Ide pokok dari paragraf tersebut adalah ....",
+        options: [
+          "Menggosok gigi dilakukan sebelum tidur",
+          "Makanan manis membuat gigi berlubang",
+          "Pentingnya menjaga kebersihan gigi setiap hari",
+          "Sikat gigi harus diganti secara teratur"
+        ],
+        answer: 2,
+        explanation: "Inti seluruh paragraf membahas pentingnya menjaga kebersihan gigi setiap hari (kalimat pertama)."
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let quizScoreCount = 0;
+    let answeredCurrent = false;
+
+    function startQuiz() {
+      currentQuestionIndex = 0;
+      quizScoreCount = 0;
+      answeredCurrent = false;
+      showScreen("quiz-screen");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answeredCurrent = false;
+      const q = quizQuestions[currentQuestionIndex];
+      document.getElementById("quiz-counter").textContent = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+      document.getElementById("quiz-live-score").textContent = `Benar: ${quizScoreCount}`;
+
+      const passageBox = document.getElementById("quiz-passage-box");
+      if (q.passage.startsWith("Tidak ada")) {
+        passageBox.style.display = "none";
+      } else {
+        passageBox.style.display = "block";
+        passageBox.innerText = q.passage;
+      }
+
+      document.getElementById("quiz-question-text").textContent = `${currentQuestionIndex + 1}. ${q.question}`;
+
+      const optionsBox = document.getElementById("quiz-options");
+      optionsBox.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => handleAnswer(idx, btn);
+        optionsBox.appendChild(btn);
+      });
+
+      const fb = document.getElementById("quiz-feedback");
+      fb.className = "feedback-toast";
+      fb.textContent = "";
+
+      const nextBtn = document.getElementById("btn-next-question");
+      nextBtn.style.display = "none";
+      nextBtn.textContent = currentQuestionIndex === quizQuestions.length - 1 ? "Lihat Hasil Akhir 🏆" : "Soal Berikutnya ➡";
+    }
+
+    function handleAnswer(selectedIndex, clickedBtn) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = quizQuestions[currentQuestionIndex];
+      const allBtns = document.querySelectorAll(".option-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      const fb = document.getElementById("quiz-feedback");
+
+      if (selectedIndex === q.answer) {
+        quizScoreCount++;
+        clickedBtn.classList.add("correct");
+        fb.className = "feedback-toast ok";
+        fb.innerHTML = `🎉 <strong>Hebat! Jawabanmu Benar!</strong><br>${q.explanation}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[q.answer].classList.add("correct");
+        fb.className = "feedback-toast err";
+        fb.innerHTML = `💡 <strong>Kurang tepat, tetap semangat!</strong><br>${q.explanation}`;
+      }
+
+      document.getElementById("quiz-live-score").textContent = `Benar: ${quizScoreCount}`;
+      document.getElementById("btn-next-question").style.display = "inline-flex";
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      const total = quizQuestions.length;
+      const correct = quizScoreCount;
+      const wrong = total - correct;
+      const finalScore = Math.round((correct / total) * 100);
+
+      studentData.correct = correct;
+      studentData.wrong = wrong;
+      studentData.score = finalScore;
+      studentData.completed = true;
+
+      document.getElementById("result-student-name").textContent = `${studentData.name} • Kelas ${studentData.className}`;
+      document.getElementById("res-total").textContent = total;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-score").textContent = finalScore;
+
+      let msg = "";
+      if (finalScore >= 90) {
+        msg = "🌟 LUAR BIASA! Kamu sudah sangat mahir menemukan ide pokok dan ide pendukung. Pertahankan prestasimu!";
+      } else if (finalScore >= 75) {
+        msg = "👏 BAGUS SEKALI! Pemahamanmu sudah baik. Terus berlatih membaca agar semakin teliti!";
+      } else {
+        msg = "💪 TETAP SEMANGAT! Ayo baca kembali menu Materi Pembelajaran dan coba kuisnya sekali lagi. Kamu pasti bisa!";
+      }
+      document.getElementById("motivation-box").textContent = msg;
+
+      showScreen("result-screen");
+      sendResultToSpreadsheet();
+    }
+
+    /* =====================================================================
+       INTEGRASI GOOGLE SPREADSHEET VIA GOOGLE APPS SCRIPT
+       ===================================================================== */
+    function sendResultToSpreadsheet() {
+      const statusEl = document.getElementById("sync-status");
+
+      if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL.includes("PASTE_URL")) {
+        statusEl.textContent = "ℹ️ Mode Latihan Lokal (URL Google Spreadsheet belum dihubungkan oleh guru).";
+        return;
+      }
+
+      statusEl.textContent = "⏳ Sedang mengirim hasil belajarmu ke Google Spreadsheet guru...";
+
+      const payload = {
+        tanggal: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" }),
+        nama: studentData.name,
+        kelas: studentData.className,
+        benar: studentData.correct,
+        salah: studentData.wrong,
+        nilai: studentData.score
+      };
+
+      fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusEl.textContent = "✅ Berhasil! Nilai kuis sudah tersimpan di catatan Bapak/Ibu Guru.";
+        statusEl.style.color = "#22543D";
+      })
+      .catch(() => {
+        statusEl.textContent = "⚠️ Gagal mengirim otomatis. Silakan tunjukkan layar nilai ini kepada guru.";
+        statusEl.style.color = "#9B2C2C";
+      });
+    }
+
+    // Inisialisasi fitur interaktif saat halaman dimuat
+    initExamples();
+    resetGame();
+  </script>
+</body>
+</html>
